@@ -8,6 +8,8 @@ export function useProspects(campaignId: string, filters: ProspectFilters = {}) 
     queryFn: () => prospectsApi.listProspects(campaignId, filters),
     staleTime: 15_000,
     refetchInterval: 30_000,
+    retry: 2,
+    retryDelay: 1000,
   });
 }
 
@@ -17,6 +19,8 @@ export function useAllProspects(filters: ProspectFilters = {}) {
     queryFn: () => prospectsApi.getAllProspects(filters),
     staleTime: 15_000,
     refetchInterval: 30_000,
+    retry: 2,
+    retryDelay: 1000,
   });
 }
 
@@ -26,6 +30,7 @@ export function useMarkProspectSent() {
     mutationFn: (leadId: string) => prospectsApi.markProspectSent(leadId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['prospects'] });
+      queryClient.invalidateQueries({ queryKey: ['analytics'] });
     },
   });
 }
