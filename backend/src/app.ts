@@ -5,6 +5,7 @@ import campaignRoutes from './routes/campaigns.js';
 import prospectRoutes from './routes/prospects.js';
 import analyticsRoutes from './routes/analytics.js';
 import settingsRoutes from './routes/settings.js';
+import orchestratorRoutes from './routes/orchestrator.js';
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use('/api/v1/campaigns', campaignRoutes);
 app.use('/api/v1/prospects', prospectRoutes);
 app.use('/api/v1/analytics', analyticsRoutes);
 app.use('/api/v1/settings', settingsRoutes);
+app.use('/api/v1/orchestrator', orchestratorRoutes);
 
 // ─── 404 Handler ─────────────────────────────────────────────
 app.use((_req, res) => {
